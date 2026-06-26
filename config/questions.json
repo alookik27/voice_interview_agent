@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "question": "Tell me about yourself and your background in software engineering.",
+    "ideal_answer": "Candidate gives a structured 60-90 second intro covering: their education, 1-2 key projects they built, main technical skills (languages/frameworks), and what kind of role they're looking for. Should flow naturally and not sound memorised.",
+    "keywords": ["education", "projects", "skills", "goals"],
+    "follow_up": "What is the project you are most proud of, and why?",
+    "difficulty": "easy"
+  },
+  {
+    "id": 2,
+    "question": "Explain the difference between a stack and a queue. Give a real-world example of each.",
+    "ideal_answer": "Stack = LIFO (Last In First Out). Operations: push and pop. Real-world: browser back button, undo/redo, call stack in recursion. Queue = FIFO (First In First Out). Operations: enqueue and dequeue. Real-world: printer queue, BFS traversal, task scheduling, message queues.",
+    "keywords": ["LIFO", "FIFO", "push", "pop", "enqueue", "dequeue"],
+    "follow_up": "How would you implement a stack using only a queue?",
+    "difficulty": "easy"
+  },
+  {
+    "id": 3,
+    "question": "What is a REST API and what makes it RESTful?",
+    "ideal_answer": "REST = Representational State Transfer. It is an architectural style not a protocol. Key constraints: stateless (server stores no client session), client-server separation, cacheable responses, uniform interface (standard HTTP verbs: GET POST PUT DELETE PATCH), layered system. Statelessness is the most important — every request must contain all info needed.",
+    "keywords": ["stateless", "HTTP", "GET", "POST", "uniform interface", "client-server"],
+    "follow_up": "What is the difference between PUT and PATCH?",
+    "difficulty": "easy"
+  },
+  {
+    "id": 4,
+    "question": "What is time complexity? Explain what O(n log n) means.",
+    "ideal_answer": "Time complexity measures how runtime grows as input size n grows. Big O notation describes the worst case. O(1) = constant, O(n) = linear, O(n^2) = quadratic, O(log n) = logarithmic. O(n log n): common in efficient sorting algorithms like merge sort and quicksort. Means: for each of n elements, you do log n work. Better than O(n^2) for large inputs.",
+    "keywords": ["Big O", "worst case", "O(n log n)", "merge sort", "growth rate"],
+    "follow_up": "What is the time complexity of binary search and why?",
+    "difficulty": "medium"
+  },
+  {
+    "id": 5,
+    "question": "What is the difference between SQL and NoSQL databases? When would you use each?",
+    "ideal_answer": "SQL: relational, structured schema, ACID transactions, tables with rows/columns. Use when: data is structured, relationships matter, consistency is critical (banking, e-commerce). NoSQL: schema-flexible, horizontally scalable, various types (document, key-value, graph, column). Use when: unstructured/semi-structured data, need to scale horizontally, high write throughput, real-time apps, content management. Examples: MongoDB (document), Redis (key-value), Cassandra (column).",
+    "keywords": ["ACID", "schema", "horizontal scaling", "relational", "document store"],
+    "follow_up": "What does ACID stand for and why does it matter?",
+    "difficulty": "medium"
+  },
+  {
+    "id": 6,
+    "question": "What happens step by step when you type a URL in a browser and press Enter?",
+    "ideal_answer": "1. Browser checks cache for DNS record. 2. DNS lookup: resolves domain to IP address (recursive resolver → root → TLD → authoritative). 3. TCP connection established (3-way handshake: SYN, SYN-ACK, ACK). 4. TLS handshake if HTTPS. 5. Browser sends HTTP GET request. 6. Server processes and returns HTTP response (HTML). 7. Browser parses HTML, fetches CSS/JS, renders DOM. Strong answer mentions DNS, TCP, TLS, HTTP, rendering.",
+    "keywords": ["DNS", "TCP", "HTTP", "TLS", "IP address", "handshake"],
+    "follow_up": "What is the difference between HTTP and HTTPS?",
+    "difficulty": "medium"
+  },
+  {
+    "id": 7,
+    "question": "Explain recursion. Write a simple recursive function in any language.",
+    "ideal_answer": "Recursion = a function that calls itself to solve a smaller version of the same problem. Two required parts: base case (stops recursion) and recursive case (calls itself). Without base case → infinite recursion → stack overflow. Example: factorial(n) = n * factorial(n-1), base case factorial(0) = 1. Or fibonacci, tree traversal, merge sort are all recursive.",
+    "keywords": ["base case", "recursive case", "stack overflow", "call stack", "self-referential"],
+    "follow_up": "What is tail recursion and why is it more efficient?",
+    "difficulty": "easy"
+  },
+  {
+    "id": 8,
+    "question": "What is a race condition? How do you prevent it?",
+    "ideal_answer": "Race condition: when two or more threads access shared data simultaneously and the outcome depends on the order of execution — leading to unpredictable bugs. Example: two threads both read a counter (value=5), both increment, both write 6 — but expected is 7. Prevention: mutex/lock (only one thread accesses at a time), semaphores, atomic operations, avoid shared mutable state, use thread-safe data structures.",
+    "keywords": ["threads", "shared state", "mutex", "lock", "atomic", "concurrency"],
+    "follow_up": "What is a deadlock and how is it different from a race condition?",
+    "difficulty": "hard"
+  },
+  {
+    "id": 9,
+    "question": "Describe a time you debugged a difficult bug. Walk me through your exact process.",
+    "ideal_answer": "Strong answer follows a systematic process (STAR format preferred): 1. Reproduce the bug consistently before trying to fix it. 2. Isolate — narrow down which component/function is failing. 3. Add logging or print statements to trace state. 4. Form a hypothesis about the cause. 5. Test the hypothesis. 6. Fix and verify the fix didn't break anything else. Candidate should mention specific tools (debugger, logging, git bisect, etc).",
+    "keywords": ["reproduce", "isolate", "logging", "hypothesis", "systematic", "root cause"],
+    "follow_up": "What debugging tools do you use and when do you reach for each one?",
+    "difficulty": "medium"
+  },
+  {
+    "id": 10,
+    "question": "Where do you see yourself in 2 years and what are you actively learning right now?",
+    "ideal_answer": "Strong answer: shows self-awareness, has a direction (not just 'I want to grow'), mentions specific things they are currently learning (course, project, book, side project). Learning should be relevant to the role. Shows initiative and curiosity. Weak answer: vague ('I want to be a senior developer'), no specifics on current learning.",
+    "keywords": ["learning", "goals", "initiative", "specific", "direction"],
+    "follow_up": "Tell me about something technical you learned in the last 30 days.",
+    "difficulty": "easy"
+  }
+]

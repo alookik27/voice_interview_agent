@@ -1,0 +1,22 @@
+# Voice Interview Agent — Consolidated Requirements
+
+# Layer 1: VAD, STT & Core Audio
+sounddevice>=0.4.6
+soundfile>=0.12.1
+numpy>=1.24.0
+torch>=2.0.0
+torchaudio>=2.0.0
+useful-moonshine-onnx
+
+# Layer 3: Gemini SDK & Utilities
+google-genai>=2.0.0
+google-generativeai>=0.8.0
+python-dotenv>=1.0.0
+
+# Layer 4: Text-To-Speech (Kokoro ONNX)
+kokoro-onnx>=0.1.0
+
+# Layer 5: Web Server & UI API
+fastapi>=0.100.0
+uvicorn>=0.20.0
+websockets>=11.0

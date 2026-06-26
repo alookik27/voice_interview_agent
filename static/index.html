@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Interview Agent — Intervue</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar settings -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1 class="logo">Intervue</h1>
+                <div class="capsule-title">AI VOICE AGENT</div>
+            </div>
+
+            <div class="settings-group">
+                <h3>Settings</h3>
+
+                <div class="setting-item">
+                    <label for="language">Interview Language</label>
+                    <select id="language">
+                        <option value="en">🇬🇧 English</option>
+                        <option value="hi">🇮🇳 Hindi</option>
+                        <option value="de">🇩🇪 German</option>
+                    </select>
+                </div>
+
+                <div class="setting-item">
+                    <label for="tts-provider">TTS Engine</label>
+                    <select id="tts-provider">
+                        <option value="kokoro" selected>Kokoro ONNX (Fast CPU)</option>
+                    </select>
+                </div>
+
+                <div class="setting-item">
+                    <label for="stt-model">STT Model Accuracy</label>
+                    <select id="stt-model">
+                        <option value="moonshine/tiny" selected>Fast (Tiny)</option>
+                        <option value="moonshine/base">Accurate (Base)</option>
+                    </select>
+                </div>
+
+                <div class="setting-item">
+                    <label>Conversation Mode</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="conv-mode" value="Auto (Hands-free)" checked>
+                            <span>Auto (Hands-free)</span>
+                        </label>
+                        <label class="radio-label hidden">
+                            <input type="radio" name="conv-mode" value="Manual (Push-to-talk)">
+                            <span>Manual (Push-to-talk)</span>
+                        </label>
+                        <span style="font-size: 0.78rem; color: #a0a0ab; opacity: 0.8; margin-top: -4px;">
+                            ℹ️ Manual (Push-to-talk) is hidden
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <button id="start-btn" class="btn primary-btn">▶ Start Interview</button>
+                <button id="restart-btn" class="btn secondary-btn hidden">🔄 Start New Interview</button>
+            </div>
+        </aside>
+
+        <!-- Main Viewport -->
+        <main class="main-content">
+            <!-- Landing State -->
+            <div id="landing-state" class="state-panel active">
+                <div class="slogan-container">
+                    <span class="slogan-cyan">Stop Manual Calls.</span> <span class="slogan-white">Let AI Speak.</span>
+                </div>
+
+                <div class="welcome-card">
+                    <h2>Welcome to Intervue AI Mock Interviewer</h2>
+                    <p>Practice realistic, conversational coding and system design interviews with an active voice
+                        partner.</p>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">🎙</div>
+                            <h4>Hands-free VAD</h4>
+                            <p>Speak naturally. The system automatically transcribes your answer when you pause.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">⚡</div>
+                            <h4>Low Latency</h4>
+                            <p>Double-buffered text-to-speech engine starts playing sentences before LLM finishes
+                                generating.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">📊</div>
+                            <h4>Comprehensive Score</h4>
+                            <p>Get a detailed evaluation of your strengths, gaps, and an overall score at the end.</p>
+                        </div>
+                    </div>
+                    <p class="start-hint">👈 Configure the settings on the left and click <strong>Start
+                            Interview</strong> to begin.</p>
+                </div>
+            </div>
+
+            <!-- Interview In Progress State -->
+            <div id="interview-state" class="state-panel">
+                <div class="chat-container">
+                    <div id="question-feed" class="question-feed">
+                        <!-- Questions will append here dynamically -->
+                    </div>
+                </div>
+
+                <!-- Central Visualizer Area -->
+                <div class="visualizer-section">
+                    <div id="visualizer-widget" class="visualizer-container idle">
+                        <!-- Left wave bars (Speaking/Listening) -->
+                        <div class="wave-left">
+                            <div class="wave-bar bar-1"></div>
+                            <div class="wave-bar bar-2"></div>
+                            <div class="wave-bar bar-3"></div>
+                            <div class="wave-bar bar-4"></div>
+                            <div class="wave-bar bar-5"></div>
+                        </div>
+
+                        <!-- Mic Circle Button (also acts as interrupt trigger) -->
+                        <button id="mic-btn" class="mic-outer" disabled>
+                            <div class="glow-ring ring-1"></div>
+                            <div class="glow-ring ring-2"></div>
+                            <div class="mic-circle">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z" />
+                                    <path
+                                        d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z" />
+                                </svg>
+                            </div>
+                        </button>
+
+                        <!-- Right wave bars (Speaking/Listening) -->
+                        <div class="wave-right">
+                            <div class="wave-bar-right bar-1"></div>
+                            <div class="wave-bar-right bar-2"></div>
+                            <div class="wave-bar-right bar-3"></div>
+                            <div class="wave-bar-right bar-4"></div>
+                            <div class="wave-bar-right bar-5"></div>
+                        </div>
+                    </div>
+
+                    <div class="status-msg-box">
+                        <div id="status-text-header" class="status-header">● READY</div>
+                        <div id="status-subtext" class="status-subtext">Click Start Interview in the sidebar.</div>
+                    </div>
+                </div>
+
+                <!-- Progress Tracker -->
+                <div class="progress-section">
+                    <div class="progress-info">
+                        <span id="progress-text">Question 0 of 0</span>
+                        <span id="progress-percent">0%</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div id="progress-bar-fill" class="progress-bar-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feedback / Results State -->
+            <div id="feedback-state" class="state-panel">
+                <div class="feedback-card">
+                    <div class="feedback-header">
+                        <h2>Interview Complete</h2>
+                        <p>Here is your comprehensive performance evaluation report.</p>
+                        <div class="score-badge">
+                            <span class="score-label">OVERALL SCORE</span>
+                            <span id="feedback-score" class="score-val">0/100</span>
+                        </div>
+                    </div>
+
+                    <div class="feedback-grid">
+                        <div class="grid-card strengths-card">
+                            <h3>🌟 Key Strengths</h3>
+                            <ul id="feedback-strengths"></ul>
+                        </div>
+                        <div class="grid-card gaps-card">
+                            <h3>🔍 Areas for Improvement</h3>
+                            <ul id="feedback-gaps"></ul>
+                        </div>
+                    </div>
+
+                    <div class="grid-card detailed-review-card">
+                        <h3>📋 Detailed Question Review</h3>
+                        <div id="feedback-questions-list" class="questions-list"></div>
+                    </div>
+
+                    <div class="feedback-actions">
+                        <button id="download-report-btn" class="btn primary-btn">📥 Download JSON Report</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+
+</html>
